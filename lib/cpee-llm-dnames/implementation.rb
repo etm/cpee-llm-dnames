@@ -57,9 +57,9 @@ module CPEE
         #}}}
 
         def response
-          user_input    = @p.find { |p| p.name == 'user_input' }.value.read
-          llm           = @p.find { |p| p.name == 'llm' }.value.read
-          documents_raw = @p.find { |p| p.name == 'documents' }.value.read
+          user_input    = @p.find { |p| p.name == 'user_input' }.value.read.force_encoding('UTF-8').scrub
+          llm           = @p.find { |p| p.name == 'llm' }.value.read.force_encoding('UTF-8').scrub
+          documents_raw = @p.find { |p| p.name == 'documents' }.value.read.force_encoding('UTF-8').scrub
           documents     = JSON.parse(documents_raw)
 
           if documents.empty?
